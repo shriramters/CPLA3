@@ -1,0 +1,60 @@
+#+TITLE: Computational Psycholinguistics : Assignment 3
+#+AUTHOR: Shriram Ravindranathan
+#+SUBTITLE: Roll Number: 2024201056
+#+OPTIONS: toc:nil num:nil ^:nil
+
+#+LATEX_HEADER: \usepackage[margin=1in]{geometry}
+
+* Part 1: Preliminary Data Analysis
+
+This section addresses the questions from Part I of the assignment.
+The analysis was performed using a Python script, which is available
+in the repository.
+
+** 1. Compute Mean RT per Word
+
+The average reading time (RT) for each word across all subjects was
+computed using the `processed_RTs.tsv` file. The result is a
+dataset mapping each unique word to its mean reading time.
+
+** 2. Plot: Word Length vs. Mean RT
+
+The following graph plots word length (in characters) on the X-axis
+against the mean RT on the Y-axis.
+
+[[file:word_length_vs_mean_rt.png]]
+
+** 3. Plot: Word Frequency vs. Mean RT
+
+The following graph plots word frequency on the X-axis against the
+mean RT per word on the Y-axis. The frequency is plotted on a
+logarithmic scale.
+
+[[file:word_frequency_vs_mean_rt.png]]
+
+** 4. Pearson's Coefficient: Length and Frequency
+
+The Pearson's coefficient of correlation between word length and word
+frequency is -0.179.
+
+** 5. Pearson's Coefficient: Word Length and Mean RT
+
+The Pearson's coefficient of correlation between word length and mean
+RT per word is 0.201.
+
+** 6. Pearson's Coefficient: Word Frequency and Mean RT
+
+The Pearson's coefficient of correlation between word frequency and
+mean RT per word is -0.038.
+
+** Deliverable: Summary Note
+
+The preliminary data analysis reveals a few key relationships. There
+is a weak positive correlation (0.201) between word length and mean
+reading time, suggesting that longer words tend to take slightly
+longer to read. Conversely, there is a very weak negative
+correlation (-0.038) between word frequency and mean reading time,
+which hints that more frequent words might be read faster. Finally,
+there's a weak negative correlation (-0.179) between word length
+and frequency, indicating that shorter words are slightly more
+frequent.

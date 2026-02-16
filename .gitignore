@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+.venv/
+venv/
+VENV/
+venv.bak/
+.idea/
+.vscode/
+*.egg-info/
+.DS_Store
+
+# Data files
+*.tsv
+*.pdf
+
+# Generated Files
+*.tex

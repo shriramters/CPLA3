@@ -1,0 +1,3 @@
+[submodule "naturalstories_corpus"]
+	path = naturalstories_corpus
+	url = https://github.com/languageMIT/naturalstories.git
