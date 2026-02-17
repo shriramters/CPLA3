@@ -5,6 +5,8 @@
 
 #+LATEX_HEADER: \usepackage[margin=1in]{geometry}
 
+[[https://github.com/shriramters/CPLA3][Code Repository Link]]
+
 * Part 1: Preliminary Data Analysis
 
 This section addresses the questions from Part I of the assignment.
@@ -58,3 +60,80 @@ which hints that more frequent words might be read faster. Finally,
 there's a weak negative correlation (-0.179) between word length
 and frequency, indicating that shorter words are slightly more
 frequent.
+
+\clearpage
+* Part 2: Hypothesis Testing
+
+This section evaluates whether language model probabilities are better
+predictors of reading time than simple word frequency.
+
+** Hypothesis 1: GPT-3 vs. Word Frequency
+
+We compare two regression models for predicting mean RT per word:
+1. ~RT ~ frequency + word_length~
+2. ~RT ~ surprisal + word_length~
+
+The results indicate that GPT-3 surprisal is a better predictor of
+reading time than word frequency.
+
+- *Model 1 (Frequency)*: R-squared = 0.0406, AIC = 20838.69
+- *Model 2 (Surprisal)*: R-squared = 0.0452, AIC = 20828.75
+
+The lower AIC and higher R-squared for Model 2 support the hypothesis
+that language model surprisal captures more variance in human reading
+times.
+
+[[file:hypothesis1_comparison.png]]
+
+** Hypothesis 2: Content vs. Function Words
+
+We further test if the processing of content words differs from
+function words by splitting the dataset and running separate
+regressions.
+
+| Category | Predictor       | R-squared |      AIC |
+|----------+-----------------+-----------+----------|
+| Content  | Frequency       |    0.0498 | 19352.37 |
+| Content  | GPT-3 Surprisal |    0.0536 | 19344.66 |
+| Function | Frequency       |    0.0059 |  1477.37 |
+| Function | GPT-3 Surprisal |    0.0552 |  1469.84 |
+
+GPT-3 surprisal consistently outperformed frequency for both
+categories. Notably, word frequency was a very poor predictor for
+function words (R² = 0.0059), whereas surprisal maintained strong
+predictive power (R² = 0.0552).
+
+[[file:hypothesis2_comparison.png]]
+
+\clearpage
+* Part 3: Frequency Ordered Bin Search (FOBS)
+
+This section explores the FOBS model, we explore on whether root forms or
+surface forms are the primary units of lexical access.
+
+** Hypothesis 1: Root vs. Surface Frequency
+
+We compare models using surface frequency and lemma (root) frequency.
+
+- *Surface Model*: R-squared = 0.0406, AIC = 20838.69
+- *Lemma Model*: R-squared = 0.0370, AIC = 20846.51
+
+The surface model performed slightly better (lower AIC), suggesting
+that for this dataset, surface frequency remains a primary driver of
+reading times.
+
+** Hypothesis 2: Pseudo-affixes vs. Regular Affixes
+
+We compare the mean reading times of 5 pseudo-affixed words (e.g.,
+"finger", "mother") with 5 regular-affixed words (e.g., "driver",
+"teacher").
+
+- *Mean RT (Pseudo)*: 346.20 ms
+- *Mean RT (Regular)*: 334.90 ms
+- *T-statistic*: 0.600, *P-value*: 0.5653
+
+While pseudo-affixed words showed a slightly higher mean reading time
+as predicted, the difference was not statistically significant in this
+sample.
+
+
